@@ -1,0 +1,55 @@
+@page "{id}"
+@{
+    Layout = null;
+}
+@using System.Text.Json
+
+@model AlbumPage
+
+<link rel="stylesheet" href="/css/album.css" asp-append-version="true" />
+<div class="slideshowDisplay">
+    <button id="fullScreenButton" class="immichAirButton" onclick="toggleFullScreen()">Full Screen</button>
+    <img id="slide"/>
+
+    </div>
+
+    <script>
+        const ids = @Html.Raw(JsonSerializer.Serialize(Model.Result.Assets.Items.Select(a => a.Id)));
+        const img = document.getElementById("slide");
+        let i = 0;
+        var fsButton = document.getElementById("fullScreenButton");
+
+        function updateButton() {
+            var isFullscreen = document.fullscreenElement || document.webkitFullscreenElement;
+            fsButton.style.display = isFullscreen ? "none" : "";
+        }
+
+        function showNext() {
+            img.src = `?handler=Image&assetId=${ids[i]}`;
+            i = (i +1) % ids.length;
+        }
+
+        showNext();
+        setInterval(showNext, 5000);
+        document.addEventListener("fullscreenchange", updateButton);
+        document.addEventListener("webkitfullscreenchange", updateButton);
+
+function toggleFullScreen() {
+        var element = document.documentElement;
+        var isFullscreen = document.fullscreenElement || document.webkitFullscreenElement;
+
+        if (!isFullscreen) {
+            if (element.requestFullscreen) {
+                element.requestFullscreen();
+            } else if (element.webkitRequestFullscreen) {
+                element.webkitRequestFullscreen();
+            }
+        } else {
+            if (document.exitFullscreen) {
+                document.exitFullscreen();
+            } else if (document.webkitExitFullscreen) {
+                document.webkitExitFullscreen();
+            }
+        }
+    }
+    </script>

@@ -1,0 +1,28 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+<div class="text-center">
+    <ul>
+        @foreach(var album in Model.Albums)
+        {
+            <li>
+                <a asp-page="/Album" asp-route-id="@album.Id">
+                @album.AlbumName 
+                    @album.AssetCount
+                    @album.Id
+                    </a>
+                    @album.AssetCount
+                    @album.AlbumThumbnailAssetId
+                    
+                </li>
+                <button class="albumButton" onclick={}></button>
+        }
+    </ul>
+</div>
+
+<script>
+    console.log(@Model.Albums);
+</script>
