@@ -22,10 +22,16 @@
 
     var fsButton = document.getElementById("fullScreenButton");
 
+    function isStandalone() {
+        return window.navigator.standalone === true;
+    }
+
     function updateButton() {
         var isFullscreen = document.fullscreenElement || document.webkitFullscreenElement;
-        fsButton.style.display = isFullscreen ? "none" : "";
+        fsButton.style.display = (isFullscreen || isStandalone()) ? "none" : "";
     }
+
+    updateButton();
 
     function showNext() {
         const url = `?handler=Image&assetId=${ids[i]}`;
