@@ -30,7 +30,7 @@ public class IndexModel : PageModel
     public async Task<IActionResult> OnGetThumbnailAsync(string assetId)
     {
         var client = _factory.CreateClient("Api");
-        var response = await client.GetAsync($"assets/{assetId}/thumbnail?size=thumbnail");
+        var response = await client.GetAsync($"assets/{assetId}/thumbnail?size=preview");
         response.EnsureSuccessStatusCode();
 
         var bytes = await response.Content.ReadAsByteArrayAsync();
