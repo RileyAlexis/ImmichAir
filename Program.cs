@@ -12,7 +12,7 @@ if (string.IsNullOrEmpty(key))
 builder.Services.AddHttpClient("Api", client =>
 {
     client.BaseAddress = new Uri("https://immich.rileyalexis.com/api/");
-    client.DefaultRequestHeaders.Add("x-api-key", builder.Configuration["IMMICH_KEY"]);
+    client.DefaultRequestHeaders.Add("x-api-key", key);
 });
 
 var app = builder.Build();
