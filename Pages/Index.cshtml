@@ -4,25 +4,44 @@
     ViewData["Title"] = "Home page";
 }
 
-<div class="text-center">
-    <ul>
-        @foreach(var album in Model.Albums)
-        {
-            <li>
-                <a asp-page="/Album" asp-route-id="@album.Id">
-                @album.AlbumName 
-                    @album.AssetCount
-                    @album.Id
-                    </a>
-                    @album.AssetCount
-                    @album.AlbumThumbnailAssetId
-                    
-                </li>
-                <button class="albumButton" onclick={}></button>
-        }
-    </ul>
-</div>
+<link rel="stylesheet" href="/css/index.css" asp-append-version="true" />
+<div class="primaryContainer">
+    <div class="delaySetContainer">
+        <p>Image Delay in Seconds:</p>
+        <input id="imageDelayInput" type="number" name="ImageDelay" value="@Model.ImageDelay" />
+    </div>
 
+    <div class="albumContainer">
+        @foreach (var album in Model.Albums)
+        {
+            <a class="albumLink" asp-page="/Album" asp-route-id="@album.Id" asp-route-ImageDelay="@Model.ImageDelay">
+                <div class="albumCard">
+                    <h2>@album.AlbumName</h2>
+                    <p>@album.AssetCount</p>
+                    @if (album.AlbumThumbnailAssetId != null)
+                    {
+                        <img class="albumThumbnail"
+                             src="@Url.Page("Index", "Thumbnail", new { assetId = album.AlbumThumbnailAssetId })"
+                             alt="@album.AlbumName" loading="lazy" />
+                    }
+                </div>
+            </a>
+        }
+
+    </div>
+</div>
 <script>
-    console.log(@Model.Albums);
+    const container = document.querySelector('.albumContainer');
+
+    if (container) {
+        container.addEventListener('click', e => {
+            const a = e.target.closest('a');
+            if (!a) return;
+            e.preventDefault();
+            const delayValue = document.getElementById('imageDelayInput').value;
+            const url = new URL(a.href);
+            url.searchParams.set('ImageDelay', delayValue);
+            window.location.href = url.toString();
+        });
+    }
 </script>

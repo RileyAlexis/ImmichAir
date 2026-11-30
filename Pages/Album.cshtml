@@ -30,7 +30,7 @@
         }
 
         showNext();
-        setInterval(showNext, 5000);
+        setInterval(showNext, @Model.ImageDelay * 1000);
         document.addEventListener("fullscreenchange", updateButton);
         document.addEventListener("webkitfullscreenchange", updateButton);
 

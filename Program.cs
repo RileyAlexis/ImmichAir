@@ -3,7 +3,11 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddRazorPages();
 
-var key = builder.Configuration["IMMICH_KEY"] ?? throw new InvalidOperationException("IMMICH_KEY is not configured");
+var key = Environment.GetEnvironmentVariable("IMMICH_KEY");
+if (string.IsNullOrEmpty(key))
+{
+    Console.WriteLine("Immich API key is missing");
+}
 
 builder.Services.AddHttpClient("Api", client =>
 {
