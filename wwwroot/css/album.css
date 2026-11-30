@@ -5,19 +5,31 @@ body {
 }
 
 .slideshowDisplay {
+  position: relative;
   width: 100%;
   height: 100%;
 }
 
 .slideshowDisplay img {
   display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
   width: 98vw;
   height: 98vh;
   object-fit: contain;
+  opacity: 0;
+  -webkit-transition: opacity 1s ease-in-out;
+  transition: opacity 1s ease-in-out;
+}
+
+.slideshowDisplay img.visible {
+  opacity: 1;
 }
 
 .immichAirButton {
   position: fixed;
   top: 10px;
   left: 10px;
+  z-index: 10;
 }

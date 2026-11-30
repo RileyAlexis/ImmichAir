@@ -9,32 +9,45 @@
 <link rel="stylesheet" href="/css/album.css" asp-append-version="true" />
 <div class="slideshowDisplay">
     <button id="fullScreenButton" class="immichAirButton" onclick="toggleFullScreen()">Full Screen</button>
-    <img id="slide"/>
+    <img id="slideA" />
+    <img id="slideB" />
 
-    </div>
+</div>
 
-    <script>
-        const ids = @Html.Raw(JsonSerializer.Serialize(Model.Result.Assets.Items.Select(a => a.Id)));
-        const img = document.getElementById("slide");
-        let i = 0;
-        var fsButton = document.getElementById("fullScreenButton");
+<script>
+    const ids = @Html.Raw(JsonSerializer.Serialize(Model.Result.Assets.Items.Select(a => a.Id)));
+    const slides = [document.getElementById("slideA"), document.getElementById("slideB")];
+    let i = 0;
+    let current = 0;
 
-        function updateButton() {
-            var isFullscreen = document.fullscreenElement || document.webkitFullscreenElement;
-            fsButton.style.display = isFullscreen ? "none" : "";
-        }
+    var fsButton = document.getElementById("fullScreenButton");
 
-        function showNext() {
-            img.src = `?handler=Image&assetId=${ids[i]}`;
-            i = (i +1) % ids.length;
-        }
+    function updateButton() {
+        var isFullscreen = document.fullscreenElement || document.webkitFullscreenElement;
+        fsButton.style.display = isFullscreen ? "none" : "";
+    }
 
-        showNext();
-        setInterval(showNext, @Model.ImageDelay * 1000);
-        document.addEventListener("fullscreenchange", updateButton);
-        document.addEventListener("webkitfullscreenchange", updateButton);
+    function showNext() {
+        const url = `?handler=Image&assetId=${ids[i]}`;
+        i = (i + 1) % ids.length;
 
-function toggleFullScreen() {
+        const loader = new Image();
+        loader.onload = function () {
+            const next = slides[1 - current];
+            next.src = url;
+            next.classList.add("visible");
+            slides[current].classList.remove("visible");
+            current = 1 - current;
+        };
+        loader.src = url;
+    }
+
+    showNext();
+    setInterval(showNext, @Model.ImageDelay * 1000);
+    document.addEventListener("fullscreenchange", updateButton);
+    document.addEventListener("webkitfullscreenchange", updateButton);
+
+    function toggleFullScreen() {
         var element = document.documentElement;
         var isFullscreen = document.fullscreenElement || document.webkitFullscreenElement;
 
@@ -52,4 +65,4 @@ function toggleFullScreen() {
             }
         }
     }
-    </script>
+</script>
