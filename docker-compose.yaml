@@ -3,7 +3,7 @@ services:
     build: .
     container_name: immichAir
     ports:
-      - "8081:80" # Access the app at http://localhost:8080
+      - "192.168.0.0:8081:80" # Access the app at http://localhost:8080
     environment:
       - IMMICH_KEY=your_actual_key_here # Put your real key here
     restart: always
