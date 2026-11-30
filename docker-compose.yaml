@@ -5,5 +5,6 @@ services:
     ports:
       - "192.168.1.199:8081:80" # Access the app at http://localhost:8080
     environment:
-      - IMMICH_KEY=your_actual_key_here # Put your real key here
+      - IMMICH_KEY=your_actual_key_here
+      - ASPNETCORE_URLS=http://+:80
     restart: always
