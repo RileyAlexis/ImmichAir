@@ -1,0 +1,23 @@
+html,
+body {
+  background-color: #000000;
+  background: #000000;
+}
+
+.slideshowDisplay {
+  width: 100%;
+  height: 100%;
+}
+
+.slideshowDisplay img {
+  display: block;
+  width: 98vw;
+  height: 98vh;
+  object-fit: contain;
+}
+
+.immichAirButton {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+}
